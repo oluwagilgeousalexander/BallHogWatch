@@ -31,7 +31,6 @@ def getUSGStats()-> pd.DataFrame:
     df = LeagueDashPlayerBioStats(season=SEASON).get_data_frames()[0]
     time.sleep(1)
     usg_stats = df[[ 'PLAYER_ID', 'PLAYER_NAME', 'USG_PCT', 'AST_PCT']]
-    print(usg_stats)
     return usg_stats
 
 
@@ -43,6 +42,5 @@ def getTouchStats()-> pd.DataFrame:
                                     pt_measure_type='Possessions').get_data_frames()[0]
     time.sleep(1)
     touch_stats = df[['PLAYER_ID', 'PLAYER_NAME', 'TIME_OF_POSS', 'TOUCHES']]
-    print(touch_stats)
     return touch_stats
 

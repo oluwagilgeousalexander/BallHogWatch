@@ -27,7 +27,6 @@ def getPlayerID(full_name: str):
         print("Multiple players found, please specify full name")
         return None
     player_ID = player[0]['id']
-    print(player_ID)
     return player_ID
 
 
@@ -43,5 +42,5 @@ def nameFormatter(name:str)->str:
     name = name.replace('.', '')
     return name.strip()
 
-getPlayerID("T.J. McConnell")
+
 

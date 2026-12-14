@@ -12,7 +12,6 @@ def getPlayerSalary(csv = "data/player_salary.csv")-> pd.DataFrame:
     '''function to get player salary data from basketball reference's player salary csv file
     for the 2026-27 season. Scope of this can change in the future.'''
     df = pd.read_csv(csv, skiprows=5)
-    print(df[['Player', '2026-27']])
     return df[['Player', '2026-27']]
 
 
@@ -29,7 +28,6 @@ def cleanSalary() -> pd.DataFrame:
                               x['PLAYER_NAME'].apply(nameFormatter))
     cleaned = cleaned.assign(SALARY=lambda x:
                   x["SALARY"].str.replace('$', '', regex=False).astype(int))
-    print(cleaned)
     return(cleaned)
 
 
