@@ -6,7 +6,6 @@ from the site itself, though that could happen in the future #weshallsee.'''
 
 import pandas as pd
 
-def cleanSalary(text: str) -> int
 
 def getPlayerSalary(csv = "data/player_salary.csv")-> pd.DataFrame:
     '''function to get player salary data from basketball reference's player salary csv file
@@ -15,5 +14,20 @@ def getPlayerSalary(csv = "data/player_salary.csv")-> pd.DataFrame:
     print(df[['Player', '2026-27']])
     return df[['Player', '2026-27']]
 
-print(getPlayerSalary())
+def cleanSalary() -> pd.DataFrame:
+    '''cleans up any of the salary numbers from player_salary.csv while also changing the 
+    names to 'PLAYER_NAME' and 'SALARY' in order to keep a more consistent naming
+    convention for the inevitable merge. once again bbref does some of the work for me 
+    by already removing commas! :)'''
+    unclean = getPlayerSalary().copy()
+    cleaned = unclean.rename(columns={'Player': 'PLAYER_NAME', '2026-27': 'SALARY'})
+    cleaned = cleaned.replace('', pd.NA)
+    cleaned = cleaned.dropna(subset=['PLAYER_NAME', 'SALARY'])
+    cleaned = cleaned.assign(SALARY=lambda x:
+                  x["SALARY"].str.replace('$', '', regex=False).astype(int))
+    return(cleaned)
+
+cleanSalary()
+
+
 
