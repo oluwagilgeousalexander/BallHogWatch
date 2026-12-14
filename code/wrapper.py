@@ -43,4 +43,4 @@ def nameFormatter(name:str)->str:
     return name.strip()
 
 
-
+print(players.find_players_by_full_name("Shai Gilgeous-Alexander"))

@@ -23,5 +23,7 @@ def mergeMasterDataFrame()->pd.DataFrame:
     #any remaining names caught by the debugger are mins that we'll disregard
     #for the purpose of this assignment
     master_df = master_df.dropna(subset='SALARY')
+    print(master_df)
     return master_df
 
+mergeMasterDataFrame()

@@ -6,22 +6,21 @@ though this likely will change once I need to collect salary data.'''
 import time 
 import pandas as pd
 from nba_api.stats.static import players, teams
-from nba_api.stats.endpoints import LeagueDashPlayerBioStats, LeagueDashPtStats
+from nba_api.stats.endpoints import LeagueDashPlayerStats, LeagueDashPlayerBioStats, LeagueDashPtStats
 from wrapper import getPlayerID
 from settings import SEASON
 
 
 
-def getPlayerStats(full_name: str, stats):
-    '''commented out as this is wrong right now, but will be used to get basic stats on each
-    filtered player.'''
-    # player_ID = getPlayerID(full_name)
-    # if player_ID is None:
-    #     print("Player not found")
-    #     return None 
-    # player_stats = stats[stats['PLAYER_ID'] == player_ID]
-    # print(player_stats[['PLAYER_ID', 'PLAYER_NAME', 'USG_PCT', 'AST_PCT']])
-    # return player_stats[['PLAYER_ID', 'PLAYER_NAME', 'USG_PCT', 'AST_PCT']]
+def getPlayerStats()->pd.DataFrame:
+    '''but will be used to get basic stats on each player, those being games played,
+       ts% (avoiding anything else rn to keep it simple). recording games played 
+    will be imperative for the filter that avoids statistical anomalies later'''
+    df = LeagueDashPlayerStats(season=SEASON).get_data_frames()[0]
+    time.sleep(1)
+    player_stats = df[['PLAYER_ID', 'PLAYER_NAME', 'GP']]
+    print(player_stats)
+    return player_stats
 
 
 def getUSGStats()-> pd.DataFrame:
@@ -30,7 +29,8 @@ def getUSGStats()-> pd.DataFrame:
     whole where I do a general measure of 'value' for ball hogs then compare them to league average.'''
     df = LeagueDashPlayerBioStats(season=SEASON).get_data_frames()[0]
     time.sleep(1)
-    usg_stats = df[[ 'PLAYER_ID', 'PLAYER_NAME', 'USG_PCT', 'AST_PCT']]
+    usg_stats = df[[ 'PLAYER_ID', 'PLAYER_NAME', 'USG_PCT', 'AST_PCT', 'TS_PCT']]
+    print(usg_stats)
     return usg_stats
 
 
@@ -44,3 +44,5 @@ def getTouchStats()-> pd.DataFrame:
     touch_stats = df[['PLAYER_ID', 'PLAYER_NAME', 'TIME_OF_POSS', 'TOUCHES']]
     return touch_stats
 
+getPlayerStats()
+getUSGStats()
