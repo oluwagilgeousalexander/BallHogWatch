@@ -5,6 +5,7 @@ from the site itself, though that could happen in the future #weshallsee.'''
 
 
 import pandas as pd
+from wrapper import nameFormatter
 
 
 def getPlayerSalary(csv = "data/player_salary.csv")-> pd.DataFrame:
@@ -14,8 +15,9 @@ def getPlayerSalary(csv = "data/player_salary.csv")-> pd.DataFrame:
     print(df[['Player', '2026-27']])
     return df[['Player', '2026-27']]
 
+
 def cleanSalary() -> pd.DataFrame:
-    '''cleans up any of the salary numbers from player_salary.csv while also changing the 
+    '''cleans up any of the salary numbers and names from player_salary.csv while also changing the 
     names to 'PLAYER_NAME' and 'SALARY' in order to keep a more consistent naming
     convention for the inevitable merge. once again bbref does some of the work for me 
     by already removing commas! :)'''
@@ -23,10 +25,27 @@ def cleanSalary() -> pd.DataFrame:
     cleaned = unclean.rename(columns={'Player': 'PLAYER_NAME', '2026-27': 'SALARY'})
     cleaned = cleaned.replace('', pd.NA)
     cleaned = cleaned.dropna(subset=['PLAYER_NAME', 'SALARY'])
+    cleaned = cleaned.assign(PLAYER_NAME=lambda x:
+                              x['PLAYER_NAME'].apply(nameFormatter))
     cleaned = cleaned.assign(SALARY=lambda x:
                   x["SALARY"].str.replace('$', '', regex=False).astype(int))
+    print(cleaned)
     return(cleaned)
 
 
+def debugMerge(df):
+    '''temporary debugger to check for failed salary merges
+    shows players who didnt match between nba api and basketball reference'''
+    
+    no_salary = df[df['SALARY'].isna()]
+    
+    print(f"\n=== MERGE DEBUGGER ===")
+    print(f"Total players: {len(df)}")
+    print(f"Players missing salary: {len(no_salary)}")
+    print(f"Successful matches: {len(df) - len(no_salary)}")
+    print(f"\nPlayers with no salary match:")
+    print(no_salary[['PLAYER_NAME', 'PLAYER_ID', 'USG_PCT']].to_string())
+    print("======================\n")    
+    return no_salary
 
 

@@ -52,3 +52,5 @@ time.sleep(2)
 df4 = wagwan.get_data_frames()[0]
 print(df4[['PLAYER_NAME', 'TIME_OF_POSS', 'TOUCHES']]
       .sort_values(by='TOUCHES', ascending=False))
+
+players.find_players_by_full_name("TJ Mcconel")

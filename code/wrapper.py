@@ -9,6 +9,7 @@ from nba_api.stats.static import players
 from nba_api.stats.endpoints import LeagueDashPlayerBioStats, LeagueDashPtStats
 import time
 import pandas as pd
+import unicodedata
 
 
 def getPlayerID(full_name: str):
@@ -29,4 +30,18 @@ def getPlayerID(full_name: str):
     print(player_ID)
     return player_ID
 
+
+def nameFormatter(name:str)->str:
+    '''formats names that pop up different inside of bbref and basketball index.
+    removes . in the middle ofnames and special characters. '''
+    if pd.isna(name):
+        return name
+    name = unicodedata.normalize('NFKD', name).encode('ascii', 'ignore').decode('ascii')
+    suffixes = [' Jr.', ' Sr.', ' Jr', ' II', ' III', ' IV']
+    for suffix in suffixes:
+        name = name.replace(suffix, '')
+    name = name.replace('.', '')
+    return name.strip()
+
+getPlayerID("T.J. McConnell")
 

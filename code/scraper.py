@@ -13,16 +13,15 @@ from settings import SEASON
 
 
 def getPlayerStats(full_name: str, stats):
-    '''getPlayerSats is a function made to get the specific stats needed for a player by their id.
-    I intend to focus on the stats that are relavent for the ball hog prject, those being USG%, AST%, 
-    and potentioally stats like time of possession if it is available.'''
-    player_ID = getPlayerID(full_name)
-    if player_ID is None:
-        print("Player not found")
-        return None 
-    player_stats = stats[stats['PLAYER_ID'] == player_ID]
-    print(player_stats[['PLAYER_ID', 'PLAYER_NAME', 'USG_PCT', 'AST_PCT']])
-    return player_stats[['PLAYER_ID', 'PLAYER_NAME', 'USG_PCT', 'AST_PCT']]
+    '''commented out as this is wrong right now, but will be used to get basic stats on each
+    filtered player.'''
+    # player_ID = getPlayerID(full_name)
+    # if player_ID is None:
+    #     print("Player not found")
+    #     return None 
+    # player_stats = stats[stats['PLAYER_ID'] == player_ID]
+    # print(player_stats[['PLAYER_ID', 'PLAYER_NAME', 'USG_PCT', 'AST_PCT']])
+    # return player_stats[['PLAYER_ID', 'PLAYER_NAME', 'USG_PCT', 'AST_PCT']]
 
 
 def getUSGStats()-> pd.DataFrame:
