@@ -27,7 +27,6 @@ def cleanSalary() -> pd.DataFrame:
                   x["SALARY"].str.replace('$', '', regex=False).astype(int))
     return(cleaned)
 
-cleanSalary()
 
 
 
