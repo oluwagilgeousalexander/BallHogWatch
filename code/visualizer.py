@@ -34,67 +34,54 @@ def plotLeaderboard(df: pd.DataFrame) -> None:
     plt.tight_layout()
     plt.savefig('data/leaderboard.png', dpi=150, bbox_inches='tight')
     plt.show()
+    return fig
 
 
 def plotBallHogScatter(df: pd.DataFrame) -> None:
-    '''scatter plot of ball hog score vs value score
-    dot size represents salary'''
+    '''scatter plot of ball hog score vs value score with dot size representing salary
+    find the biggest ball hogs and sorriest players all at once'''
+    mean_val = df['VALUE_SCORE'].mean()
+    std_val = df['VALUE_SCORE'].std()
+    filtered = df[df['VALUE_SCORE'] >= mean_val - 2 * std_val]
     fig, ax = plt.subplots(figsize=(14, 9))
-    
-    # normalize salary for dot size
-    salary_normalized = (df['SALARY'] / df['SALARY'].max()) * 1000
-    
-    # color by value score
-    colors = ['#d73027' if v < 0 else '#1a9850' 
-              for v in df['VALUE_SCORE']]
-    
-    scatter = ax.scatter(
-        df['BALL_HOG_SCORE'],
-        df['VALUE_SCORE'],
-        s=salary_normalized,
-        c=colors,
-        alpha=0.6,
-        edgecolors='white',
-        linewidth=0.5
-    )
-    
-    # label notable players
-    notable = df.nlargest(10, 'BALL_HOG_SCORE')
-    for _, player in notable.iterrows():
-        ax.annotate(
-            player['PLAYER_NAME'].split()[-1],
-            (player['BALL_HOG_SCORE'], player['VALUE_SCORE']),
-            textcoords='offset points',
-            xytext=(5, 5),
-            fontsize=7,
-            alpha=0.8
-        )
-    
-    # quadrant lines at median
-    median_hog = df['BALL_HOG_SCORE'].median()
-    median_value = df['VALUE_SCORE'].median()
-    ax.axhline(y=median_value, color='gray', 
-               linestyle='--', alpha=0.4, linewidth=1)
-    ax.axvline(x=median_hog, color='gray', 
-               linestyle='--', alpha=0.4, linewidth=1)
-    
-    # quadrant labels
-    ax.text(df['BALL_HOG_SCORE'].max() * 0.92, 
-            df['VALUE_SCORE'].max() * 0.90,
-            'Justified\nDominance', fontsize=9, 
+    salary_normalized = (filtered['SALARY'] / filtered['SALARY'].max()) * 1000
+    colors = ['#d73027' if v < 0 else '#1a9850' for v in filtered['VALUE_SCORE']]
+    ax.scatter(filtered['BALL_HOG_SCORE'], filtered['VALUE_SCORE'],
+               s=salary_normalized, c=colors, alpha=0.6,
+               edgecolors='white', linewidth=0.5)
+    for _, player in filtered.nlargest(20, 'BALL_HOG_SCORE').iterrows():
+        ax.annotate(player['PLAYER_NAME'].split()[-1],
+                    (player['BALL_HOG_SCORE'], player['VALUE_SCORE']),
+                    textcoords='offset points', xytext=(5, 5),
+                    fontsize=7, alpha=0.9)
+    for _, player in filtered.nlargest(5, 'VALUE_SCORE').iterrows():
+        ax.annotate(player['PLAYER_NAME'].split()[-1],
+                    (player['BALL_HOG_SCORE'], player['VALUE_SCORE']),
+                    textcoords='offset points', xytext=(5, 5),
+                    fontsize=7, color='#1a9850', alpha=0.9)
+    median_hog = filtered['BALL_HOG_SCORE'].median()
+    median_value = filtered['VALUE_SCORE'].median()
+    ax.axhline(y=median_value, color='gray', linestyle='--', alpha=0.4, linewidth=1)
+    ax.axvline(x=median_hog, color='gray', linestyle='--', alpha=0.4, linewidth=1)
+    ax.text(filtered['BALL_HOG_SCORE'].max() * 0.92,
+            filtered['VALUE_SCORE'].max() * 0.90,
+            'Certified Ball Hog', fontsize=9,
             color='#1a9850', fontweight='bold', alpha=0.7)
-    ax.text(df['BALL_HOG_SCORE'].max() * 0.92,
-            df['VALUE_SCORE'].min() * 0.90,
-            'Certified\nBall Hog', fontsize=9,
+    ax.text(filtered['BALL_HOG_SCORE'].max() * 0.92,
+            filtered['VALUE_SCORE'].min() * 0.70,
+            'Shot Chuckers', fontsize=9,
             color='#d73027', fontweight='bold', alpha=0.7)
-    
-    # legend for dot size
-    for salary, label in [(10000000, '$10M'), 
-                           (30000000, '$30M'), 
-                           (50000000, '$50M')]:
-        ax.scatter([], [], s=(salary/df['SALARY'].max())*1000,
+    ax.text(filtered['BALL_HOG_SCORE'].min() * 1.05,
+            filtered['VALUE_SCORE'].max() * 0.90,
+            'Sharing is\nCaring', fontsize=9,
+            color='#1a9850', fontweight='bold', alpha=0.7)
+    ax.text(filtered['BALL_HOG_SCORE'].min() * 1.05,
+            filtered['VALUE_SCORE'].min() * 0.70,
+            'Just a\nBody', fontsize=9,
+            color='#d73027', fontweight='bold', alpha=0.7)
+    for salary, label in [(10000000, '$10M'), (30000000, '$30M'), (50000000, '$50M')]:
+        ax.scatter([], [], s=(salary/filtered['SALARY'].max())*1000,
                   c='gray', alpha=0.5, label=label)
-    
     ax.legend(title='Salary', loc='upper left', fontsize=8)
     ax.set_xlabel('Ball Hog Score', fontsize=12)
     ax.set_ylabel('Value Score (Net Rating / $10M)', fontsize=12)
@@ -102,7 +89,6 @@ def plotBallHogScatter(df: pd.DataFrame) -> None:
                  fontsize=14, fontweight='bold', pad=15)
     ax.spines['top'].set_visible(False)
     ax.spines['right'].set_visible(False)
-    
     plt.tight_layout()
     plt.savefig('data/scatter.png', dpi=150, bbox_inches='tight')
-    plt.show()
+    return fig

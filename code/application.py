@@ -130,8 +130,8 @@ with tab1:
     st.pyplot(fig)
     st.markdown("""
     **How to read this:**
-    - **Top right** — Justified Dominance: earns their ball hog status
-    - **Bottom right** — Certified Ball Hog: dominates but doesn't produce
+    - **Top right** — Certified Ball Hog: earns their ball hog status
+    - **Bottom right** — Shot Chuckers: dominates but doesn't produce
     - **Top left** — Efficient Role Player: low usage, high value
     - **Bottom left** — Replacement Level
     """)
