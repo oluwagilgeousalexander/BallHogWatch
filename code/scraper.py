@@ -16,9 +16,18 @@ def getUSGStats()-> pd.DataFrame:
     this project will be divided into two parts, one focusing on specific players and the other for the league 
     whole where I do a general measure of 'value' for ball hogs then compare them to league average.'''
     df = LeagueDashPlayerBioStats(season=SEASON).get_data_frames()[0]
-    print(df['GP'])
     time.sleep(1)
-    usg_stats = df[[ 'PLAYER_ID', 'PLAYER_NAME', 'GP', 'USG_PCT', 'AST_PCT', 'TS_PCT', 'NET_RATING']]
+    df2 = LeagueDashPlayerStats(season=SEASON).get_data_frames()[0]
+    time.sleep(1)
+    merged = df.merge(
+        df2[['PLAYER_ID', 'MIN']],
+        on='PLAYER_ID',
+        how='left'
+    )
+    merged['MIN']=merged['MIN'].round(1)
+    usg_stats = merged[[ 'PLAYER_ID', 'PLAYER_NAME', 'MIN', 'GP', 'USG_PCT', 
+                        'AST_PCT', 'TS_PCT', 'NET_RATING']]
+    print(usg_stats)
     return usg_stats
 
 
@@ -31,5 +40,3 @@ def getTouchStats()-> pd.DataFrame:
     time.sleep(1)
     touch_stats = df[['PLAYER_ID', 'PLAYER_NAME', 'TIME_OF_POSS', 'TOUCHES']]
     return touch_stats
-
-getUSGStats()

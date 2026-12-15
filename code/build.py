@@ -10,27 +10,26 @@ from wrapper import nameFormatter
 from settings import MIN_GAMES_PCT
 
 
-def getMinGames()->int:
-    '''changes minimum games throughout the season through the max amount of games played by
-    on player. don't like this bc it implies that someone will play 82 games, but will use currently.'''
-    gp_df = getUSGStats()
-    max_games = gp_df['GP'].quantile(0.90)
-    min_games = (round(max_games * MIN_GAMES_PCT))
-    return min_games
+def getMinGames(df: pd.DataFrame) -> int:
+    '''dynamically calculates minimum games threshold
+    based on 90th percentile of games played this season'''
+    max_games = df['GP'].quantile(0.90)
+    return round(max_games * MIN_GAMES_PCT)
 
-
-def filterByMin()->pd.DataFrame:
-    '''filter out players who have not played our desired minimum amount of the games
-    on the season as statistical anomalies'''
-    min_games = getMinGames()
-    usg_df = getUSGStats()
-    filtered_usg_df = usg_df[usg_df['GP']>=min_games]
-    return filtered_usg_df
+def filterByMinGames(df: pd.DataFrame) -> pd.DataFrame:
+    '''filter out players who have not played our desired minimum amount of games
+    on the season to remove statistical anomalies'''
+    min_games = getMinGames(df)
+    filtered_df = df[df['GP'] >= min_games]
+    print(f"Min games threshold: {min_games}")
+    print(f"Players remaining: {len(filtered_df)}")
+    return filtered_df
 
 
 def mergeMasterDataFrame()->pd.DataFrame:
     '''merger and final dataframe. will be adding ppg, apg, rbg, true shooting, and LEBRON later'''
-    filtered_usg_df = filterByMin()
+    usg_df = getUSGStats()
+    filtered_usg_df = filterByMinGames(usg_df)
     touch_df = getTouchStats()
     salary_df = cleanSalary()
     df = filtered_usg_df.merge(touch_df[['PLAYER_ID', 'TOUCHES', 'TIME_OF_POSS']], 
