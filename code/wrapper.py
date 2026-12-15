@@ -41,6 +41,3 @@ def nameFormatter(name:str)->str:
         name = name.replace(suffix, '')
     name = name.replace('.', '')
     return name.strip()
-
-
-print(players.find_players_by_full_name("Shai Gilgeous-Alexander"))

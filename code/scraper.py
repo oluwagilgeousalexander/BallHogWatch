@@ -11,26 +11,14 @@ from wrapper import getPlayerID
 from settings import SEASON
 
 
-
-def getPlayerStats()->pd.DataFrame:
-    '''but will be used to get basic stats on each player, those being games played,
-       ts% (avoiding anything else rn to keep it simple). recording games played 
-    will be imperative for the filter that avoids statistical anomalies later'''
-    df = LeagueDashPlayerStats(season=SEASON).get_data_frames()[0]
-    time.sleep(1)
-    player_stats = df[['PLAYER_ID', 'PLAYER_NAME', 'GP']]
-    print(player_stats)
-    return player_stats
-
-
 def getUSGStats()-> pd.DataFrame:
     ''' function to pull league usage stats for the current season so I don't have to do it every call.
     this project will be divided into two parts, one focusing on specific players and the other for the league 
     whole where I do a general measure of 'value' for ball hogs then compare them to league average.'''
     df = LeagueDashPlayerBioStats(season=SEASON).get_data_frames()[0]
+    print(df['GP'])
     time.sleep(1)
-    usg_stats = df[[ 'PLAYER_ID', 'PLAYER_NAME', 'USG_PCT', 'AST_PCT', 'TS_PCT']]
-    print(usg_stats)
+    usg_stats = df[[ 'PLAYER_ID', 'PLAYER_NAME', 'GP', 'USG_PCT', 'AST_PCT', 'TS_PCT', 'NET_RATING']]
     return usg_stats
 
 
@@ -44,5 +32,4 @@ def getTouchStats()-> pd.DataFrame:
     touch_stats = df[['PLAYER_ID', 'PLAYER_NAME', 'TIME_OF_POSS', 'TOUCHES']]
     return touch_stats
 
-getPlayerStats()
 getUSGStats()
