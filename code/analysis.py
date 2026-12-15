@@ -51,10 +51,3 @@ def getAllBallHogs(df: pd.DataFrame) -> pd.DataFrame:
             .sort_values('BALL_HOG_SCORE', ascending=False))
     return(ballHogRankings)
 
-df = mergeMasterDataFrame()
-poss_rate_df= addPossesionRate(df)
-value_score_df= addValueScore(poss_rate_df)
-
-ball_hog_df= ballHogScore(value_score_df)
-
-getAllBallHogs(ball_hog_df)
