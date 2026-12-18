@@ -16,52 +16,19 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# custom css for splash
 st.markdown("""
     <style>
+    .block-container {
+        padding-top: 3rem;
+    }
     .main-header {
-        font-size: 3.5rem;
+        font-size: 8rem;
         font-weight: 900;
         color: #FF6B35;
         text-align: center;
         letter-spacing: -2px;
         line-height: 1.1;
-        padding: 20px 0 0 0;
-    }
-    .sub-header {
-        font-size: 1.1rem;
-        color: #888888;
-        text-align: center;
-        padding-bottom: 30px;
-        font-style: italic;
-    }
-    .metric-card {
-        background-color: #1a1a1a;
-        border-radius: 10px;
-        padding: 20px;
-        text-align: center;
-        border: 1px solid #333333;
-    }
-    .metric-label {
-        font-size: 0.8rem;
-        color: #888888;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-    }
-    .metric-value {
-        font-size: 2rem;
-        font-weight: 700;
-        color: #FF6B35;
-    }
-    .stApp {
-        background-color: #0d0d0d;
-    }
-    .block-container {
-        padding-top: 1rem;
-    }
-    div[data-testid="stMetricValue"] {
-        color: #FF6B35;
-        font-size: 2rem;
+        padding-top: 20px;
     }
     </style>
 """, unsafe_allow_html=True)

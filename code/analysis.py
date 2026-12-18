@@ -16,6 +16,7 @@ def addPossesionRate(df: pd.DataFrame) -> pd.DataFrame:
     df['POSSESSION_RATE'] = (df['TIME_OF_POSS']/df['MPG']).round(1)
     return df 
 
+
 def addValueScore(df: pd.DataFrame) -> pd.DataFrame:
     '''another proposed stat for the purposes of this project, a players Value_Score
     is decided by the players NET_RATING/SALARY. This doesn't really acount for noise 
@@ -24,6 +25,7 @@ def addValueScore(df: pd.DataFrame) -> pd.DataFrame:
     df = df.copy()
     df['VALUE_SCORE'] = (df['NET_RATING']/(df['SALARY']/10000000)).round(1) #essentially value per mil
     return df 
+
 
 def ballHogScore(df: pd.DataFrame)-> pd.DataFrame:
     '''finally the point of the project, a ballhog score is essentially calculated through
@@ -42,6 +44,7 @@ def ballHogScore(df: pd.DataFrame)-> pd.DataFrame:
         (ast_penalty * 0.15)
     ).clip(lower=0).round(1)
     return df
+
 
 def getAllBallHogs(df: pd.DataFrame) -> pd.DataFrame:
     '''this will return all players that are above a min_usg_pct cuttoff

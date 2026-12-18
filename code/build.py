@@ -41,6 +41,5 @@ def mergeMasterDataFrame()->pd.DataFrame:
     #any remaining names caught by the debugger are mins that we'll disregard
     #for the purpose of this assignment
     master_df = unfiltered_df.dropna(subset=['SALARY', 'GP'])
-    print(master_df)
     return master_df
 

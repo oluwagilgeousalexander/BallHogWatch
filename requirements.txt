@@ -1,0 +1,7 @@
+nba_api
+pandas
+matplotlib
+streamlit
+unicodedata2
+requests
+beautifulsoup4

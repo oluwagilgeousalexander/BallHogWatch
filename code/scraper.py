@@ -27,7 +27,6 @@ def getUSGStats()-> pd.DataFrame:
     merged['MIN']=merged['MIN'].round(1)
     usg_stats = merged[[ 'PLAYER_ID', 'PLAYER_NAME', 'MIN', 'GP', 'USG_PCT', 
                         'AST_PCT', 'TS_PCT', 'NET_RATING']]
-    print(usg_stats)
     return usg_stats
 
 
