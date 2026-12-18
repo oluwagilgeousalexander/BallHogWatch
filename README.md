@@ -10,7 +10,7 @@ built with Python, Pandas, Matplotlib, and Streamlit.
 Ball Hog Watch pulls NBA data, calculates how much each player dominates 
 the ball, and checks whether they're actually worth it. That's it.
 
-Using an  stupid amount of hard to read and sift through player data, this application looks to find who's the best and biggest ball hog in the NBA, who's just chucking shots, and who shouldn't be here at all.
+Using an exuberant amount of player data, this application looks to find who's the best and biggest ball hog in the NBA, who's just chucking shots, and who shouldn't be here at all.
 ---
 
 ## How It Works
